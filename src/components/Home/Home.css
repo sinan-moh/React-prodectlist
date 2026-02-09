@@ -1,0 +1,23 @@
+.home {
+  padding: 40px 60px;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.home-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.home-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 8px;
+}
+
+.home-subtitle {
+  font-size: 15px;
+  color: #777;
+}
