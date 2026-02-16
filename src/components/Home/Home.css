@@ -1,23 +1,251 @@
 .home {
-  padding: 40px 60px;
-  background: #f7f8fa;
-  min-height: 100vh;
+  background: #f8f8f8;
+  font-family: 'Poppins', sans-serif;
 }
 
-/* HEADER */
-.home-header {
-  text-align: center;
-  margin-bottom: 40px;
+/* ================= TOP CATEGORIES ================= */
+
+.top-categories {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+  background: white;
+  padding: 25px 0;
+  border-bottom: 1px solid #eee;
 }
 
-.home-title {
-  font-size: 36px;
-  font-weight: 700;
-  color: #222;
+.cat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.cat-item:hover {
+  transform: translateY(-5px);
+}
+
+.cat-icon {
+  font-size: 24px;
   margin-bottom: 8px;
 }
 
-.home-subtitle {
-  font-size: 15px;
-  color: #777;
+/* ================= HERO ================= */
+
+.hero-banner {
+  margin: 40px 80px;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hero-banner img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
+/* ================= PROMO ================= */
+
+.promo-section {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px 80px;
+}
+
+.promo-card {
+  flex: 1;
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 20px;
+  font-weight: 600;
+  border: 1px solid #eee;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.promo-card:hover {
+  background: black;
+  color: white;
+}
+
+.promo-icon {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+/* ================= PRODUCT SECTION ================= */
+
+.product-section {
+  background: white;
+  margin: 50px 80px;
+  padding: 40px;
+  border-radius: 20px;
+}
+
+.product-section h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* ================= ELECTRONICS SLIDE ================= */
+
+.horizontal-scroll {
+  overflow-x: auto;
+  padding-bottom: 15px;
+  scroll-behavior: smooth;
+}
+
+/* OVERRIDE GRID ONLY INSIDE THIS SECTION */
+.horizontal-scroll .product-list {
+  display: flex !important;
+  gap: 20px;
+}
+
+/* Prevent shrinking */
+.horizontal-scroll .product-card {
+  min-width: 250px;
+  flex: 0 0 auto;
+}
+
+/* Scrollbar style */
+.horizontal-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.horizontal-scroll::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+@media (max-width: 1024px) {
+
+  .hero-banner {
+    margin: 30px 40px;
+  }
+
+  .hero-banner img {
+    height: 350px;
+  }
+
+  .promo-section {
+    margin: 30px 40px;
+  }
+
+  .product-section {
+    margin: 40px 40px;
+    padding: 30px;
+  }
+
+  .top-categories {
+    gap: 40px;
+  }
+
+}
+@media (max-width: 768px) {
+
+  /* Categories scroll instead of squeeze */
+  .top-categories {
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 30px;
+    padding: 20px;
+  }
+
+  .top-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-item {
+    min-width: 80px;
+  }
+
+  /* Banner smaller */
+  .hero-banner {
+    margin: 25px 20px;
+  }
+
+  .hero-banner img {
+    height: 250px;
+    border-radius: 15px;
+  }
+
+  /* Promo wrap */
+  .promo-section {
+    flex-wrap: wrap;
+    margin: 25px 20px;
+  }
+
+  .promo-card {
+    flex: 1 1 45%;
+    padding: 20px;
+  }
+
+  /* Product section */
+  .product-section {
+    margin: 30px 20px;
+    padding: 25px;
+  }
+
+  .product-section h2 {
+    font-size: 22px;
+  }
+
+}
+@media (max-width: 480px) {
+
+  /* Categories */
+  .top-categories {
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .cat-icon {
+    font-size: 20px;
+  }
+
+  .cat-item {
+    font-size: 12px;
+  }
+
+  /* Banner */
+  .hero-banner {
+    margin: 20px 15px;
+  }
+
+  .hero-banner img {
+    height: 180px;
+    border-radius: 12px;
+  }
+
+  /* Promo stack vertically */
+  .promo-section {
+    flex-direction: column;
+    margin: 20px 15px;
+    gap: 15px;
+  }
+
+  .promo-card {
+    width: 100%;
+    padding: 18px;
+    font-size: 14px;
+  }
+
+  /* Product section */
+  .product-section {
+    margin: 25px 15px;
+    padding: 20px;
+  }
+
+  .product-section h2 {
+    font-size: 18px;
+    margin-bottom: 25px;
+  }
+
 }

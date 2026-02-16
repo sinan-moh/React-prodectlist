@@ -19,7 +19,7 @@
   position: absolute;
   top: 12px;
   left: 12px;
-  background: #ff5200;
+  background: #000000;
   color: white;
   font-size: 12px;
   font-weight: 700;
@@ -91,27 +91,26 @@
 .product-price {
   font-size: 18px;
   font-weight: 700;
-  color: #ff5200;
+  color: #131313;
 }
 
-
 .add-btn {
-  padding: 8px 14px;
-  background: linear-gradient(135deg, #ff5200, #ff7a18);
-  color: #fff;
-  border: none;
+  padding: 8px 16px;
+  background: transparent;
+  color: #000;
+  border: 1.5px solid #000;
   border-radius: 20px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 6px 12px rgba(255, 82, 0, 0.3);
+  transition: 0.3s ease;
 }
 
 .add-btn:hover {
-  transform: scale(1.05);
-  box-shadow: 0 10px 18px rgba(255, 82, 0, 0.45);
+  background: #000;
+  color: #fff;
 }
+
 
 .add-btn:active {
   transform: scale(0.95);

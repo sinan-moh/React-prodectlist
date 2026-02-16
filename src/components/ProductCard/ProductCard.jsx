@@ -1,13 +1,23 @@
+import { Link } from "react-router-dom";
 import "./ProductCard.css";
+import { addToCart } from "../../utils/cartUtils";
+
 
 const ProductCard = ({ product }) => {
+  const handleAddToCart = () => {
+  const updatedCart = addToCart(product);
+
+  if (updatedCart) {
+    alert("Item added to cart!");
+  }
+};
+  
   return (
+  
     <div className="product-card">
-
-      {/* SALE badge */}
+ 
       {product.price < 20 && <span className="badge">SALE</span>}
-
-      {/* Image */}
+     <Link className="link" to={`/products/${product.id}`}>
       <div className="img-wrapper">
         <img
           src={product.image}
@@ -15,21 +25,21 @@ const ProductCard = ({ product }) => {
           className="product-img"
         />
       </div>
+      </Link>
 
-      {/* Info */}
       <div className="product-info">
         <h3 className="product-name">{product.title}</h3>
 
-        <p className="product-desc">
-          {product.description.slice(0, 80)}...
-        </p>
+        <p className="product-desc">{product.description.slice(0, 80)}...</p>
 
         <div className="product-footer">
           <span className="product-price">₹{product.price}</span>
-          <button className="add-btn">🛒 Add</button>
+          <button className="add-btn" onClick={handleAddToCart}>
+           🛒 Add
+          </button>
         </div>
       </div>
-
+    
     </div>
   );
 };
