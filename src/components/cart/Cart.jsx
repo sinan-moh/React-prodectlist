@@ -1,51 +1,32 @@
-import { useEffect, useState } from "react";
+import { useSelector, useDispatch } from "react-redux";
+import { useMemo } from "react";
+import {
+  removeFromCart,
+  increaseQty,
+  decreaseQty,
+  clearCart,
+} from "../../features/cart/cartSlice";
 import "./Cart.css";
 
 const Cart = () => {
-  const [cartItems, setCartItems] = useState([]);
+  const dispatch = useDispatch();
+  const cartItems = useSelector((state) => state.cart.items);
 
-  useEffect(() => {
-    const storedCart = JSON.parse(localStorage.getItem("cart")) || [];
-    setCartItems(storedCart);
-  }, []);
-
-  const updateLocalStorage = (items) => {
-    setCartItems(items);
-    localStorage.setItem("cart", JSON.stringify(items));
-  };
-
-  const removeItem = (id) => {
-    const updatedCart = cartItems.filter((item) => item.id !== id);
-    updateLocalStorage(updatedCart);
-  };
-
-  const increaseQty = (id) => {
-    const updatedCart = cartItems.map((item) =>
-      item.id === id
-        ? { ...item, quantity: (item.quantity || 1) + 1 }
-        : item
+  const totalPrice = useMemo(() => {
+    return cartItems.reduce(
+      (total, item) =>
+        total + item.price * (item.quantity ?? 1),
+      0
     );
-    updateLocalStorage(updatedCart);
-  };
+  }, [cartItems]);
 
-  const decreaseQty = (id) => {
-    const updatedCart = cartItems.map((item) =>
-      item.id === id
-        ? {
-            ...item,
-            quantity:
-              item.quantity > 1 ? item.quantity - 1 : 1,
-          }
-        : item
+  const totalItems = useMemo(() => {
+    return cartItems.reduce(
+      (total, item) =>
+        total + (item.quantity ?? 1),
+      0
     );
-    updateLocalStorage(updatedCart);
-  };
-
-  const totalPrice = cartItems.reduce(
-    (total, item) =>
-      total + item.price * (item.quantity || 1),
-    0
-  );
+  }, [cartItems]);
 
   return (
     <div className="cart-container">
@@ -55,6 +36,7 @@ const Cart = () => {
         <p className="empty-cart">Your cart is empty.</p>
       ) : (
         <div className="cart-layout">
+
           {/* LEFT SIDE */}
           <div className="cart-items">
             {cartItems.map((item) => (
@@ -70,19 +52,19 @@ const Cart = () => {
                   <div className="qty-controls">
                     <button
                       onClick={() =>
-                        decreaseQty(item.id)
+                        dispatch(decreaseQty(item.id))
                       }
                     >
                       −
                     </button>
 
                     <span>
-                      {item.quantity || 1}
+                      {item.quantity}
                     </span>
 
                     <button
                       onClick={() =>
-                        increaseQty(item.id)
+                        dispatch(increaseQty(item.id))
                       }
                     >
                       +
@@ -92,7 +74,7 @@ const Cart = () => {
                   <button
                     className="remove-btn"
                     onClick={() =>
-                      removeItem(item.id)
+                      dispatch(removeFromCart(item.id))
                     }
                   >
                     Remove
@@ -107,8 +89,8 @@ const Cart = () => {
             <h3>Order Summary</h3>
 
             <div className="summary-row">
-              <span>Items</span>
-              <span>{cartItems.length}</span>
+              <span>Total Items</span>
+              <span>{totalItems}</span>
             </div>
 
             <div className="summary-row">
@@ -128,8 +110,11 @@ const Cart = () => {
               <span>₹ {totalPrice.toFixed(2)}</span>
             </div>
 
-            <button className="checkout-btn">
-              Proceed to Checkout
+            <button
+              className="checkout-btn"
+              onClick={() => dispatch(clearCart())}
+            >
+              Clear Cart
             </button>
           </div>
         </div>

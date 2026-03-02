@@ -1,94 +1,80 @@
 import {
   FaTshirt,
-  FaMobileAlt,
   FaLaptop,
   FaHome,
-  FaHeadphones,
-  FaTags,
-  FaBolt,
-  FaTruck,
-  FaCreditCard
+  FaHeadphones
 } from "react-icons/fa";
 
+import { useDispatch, useSelector } from "react-redux";
+import { setCategory } from "../../features/categories/categorySlice";
 import ProductCardlist from "../ProductCardList/ProductCardlist";
 import "./Home.css";
 import banner from "../../assets/banner.png";
 
 const Home = () => {
+  const dispatch = useDispatch();
+  const selectedCategory = useSelector(
+    (state) => state.category.selectedCategory
+  );
+
   return (
     <div className="home">
-
-      {/* ===== TOP CATEGORIES ===== */}
-      <div className="top-categories">
-        <div className="cat-item">
-          <FaTshirt className="cat-icon" />
-          <span>Fashion</span>
-        </div>
-
-        <div className="cat-item">
-          <FaMobileAlt className="cat-icon" />
-          <span>Mobiles</span>
-        </div>
-
-        <div className="cat-item">
-          <FaLaptop className="cat-icon" />
-          <span>Electronics</span>
-        </div>
-
-        <div className="cat-item">
-          <FaHome className="cat-icon" />
-          <span>Home</span>
-        </div>
-
-        <div className="cat-item">
-          <FaHeadphones className="cat-icon" />
-          <span>Accessories</span>
-        </div>
-      </div>
-
+      
       {/* ===== HERO ===== */}
       <div className="hero-banner">
         <img src={banner} alt="banner" />
       </div>
 
-      <div className="promo-section">
-        <div className="promo-card">
-          <FaTags className="promo-icon" />
-          <span>Up to 70% OFF</span>
+      {/* ===== TOP CATEGORIES ===== */}
+      <div className="top-categories">
+
+        <div
+          className={`cat-item ${
+            selectedCategory === "men's clothing" ? "active" : ""
+          }`}
+          onClick={() => dispatch(setCategory("men's clothing"))}
+        >
+          <FaTshirt className="cat-icon" />
+          <span>Fashion</span>
         </div>
 
-        <div className="promo-card">
-          <FaBolt className="promo-icon" />
-          <span>Flash Sale</span>
+        <div
+          className={`cat-item ${
+            selectedCategory === "electronics" ? "active" : ""
+          }`}
+          onClick={() => dispatch(setCategory("electronics"))}
+        >
+          <FaLaptop className="cat-icon" />
+          <span>Electronics</span>
         </div>
 
-        <div className="promo-card">
-          <FaTruck className="promo-icon" />
-          <span>Free Delivery</span>
+        <div
+          className={`cat-item ${
+            selectedCategory === "jewelery" ? "active" : ""
+          }`}
+          onClick={() => dispatch(setCategory("jewelery"))}
+        >
+          <FaHeadphones className="cat-icon" />
+          <span>Jewelry</span>
         </div>
 
-        <div className="promo-card">
-          <FaCreditCard className="promo-icon" />
-          <span>No Cost EMI</span>
+        <div
+          className={`cat-item ${
+            selectedCategory === "all" ? "active" : ""
+          }`}
+          onClick={() => dispatch(setCategory("all"))}
+        >
+          <FaHome className="cat-icon" />
+          <span>All</span>
         </div>
+
       </div>
 
-      <div className="product-section">
-        <h2>Best of Fashion</h2>
-        <ProductCardlist category="men's clothing" />
-      </div>
 
+      {/* ===== PRODUCTS ===== */}
       <div className="product-section">
-        <h2>Top Electronics</h2>
-
-        <div className="horizontal-scroll">
-          <ProductCardlist category="electronics" />
-        </div>
-      </div>
-
-      <div className="product-section">
-        <h2>Premium Jewelry</h2>
-        <ProductCardlist category="jewelery" />
+        <h2>Products</h2>
+        <ProductCardlist />
       </div>
 
     </div>

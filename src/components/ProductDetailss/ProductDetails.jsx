@@ -1,57 +1,79 @@
- import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import './ProductDetails.css'
-import { addToCart } from "../../utils/cartUtils";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchSingleProduct } from "../../features/Products/productSlice";
+import { addToCart } from "../../features/cart/cartSlice";
+import "./ProductDetails.css";
 
-const ProductDetails =()=>{
-  const params = useParams();
+const ProductDetails = () => {
+  const { id } = useParams();
   const [searchParams] = useSearchParams();
 
-  const [product, setProduct] = useState({});
+  const dispatch = useDispatch();
+
+  // 🔥 Get data from Redux store
+  const { singleProduct, loading, error } = useSelector(
+    (state) => state.products
+  );
 
   const title = searchParams.get("title");
   const price = searchParams.get("price");
 
-  const handleAddToCart = () => {
-  const updatedCart = addToCart(product);
-
-  if (updatedCart) {
-    alert("Item added to cart!");
-  }
-};
-
+  // 🔥 Fetch product using Redux
   useEffect(() => {
-    fetch(`https://fakestoreapi.com/products/${params.id}`)
-      .then(res => res.json())
-      .then(data => setProduct(data));
-  }, [params.id]);
+    dispatch(fetchSingleProduct(id));
+  }, [dispatch, id]);
 
-  console.log("Search Params:", title, price);
+  // 🔥 Add to Cart using Redux
+  const handleAddToCart = () => {
+    if (!singleProduct) return;
+
+    dispatch(addToCart(singleProduct));
+    alert("Item added to cart!");
+  };
+
+  if (loading) return <h2>Loading...</h2>;
+  if (error) return <h2>{error}</h2>;
+  if (!singleProduct) return null;
 
   return (
-       <div className="product-container">
+    <div className="product-container">
       <div className="product-card">
+
         {/* Left Side - Image */}
         <div className="product-image">
-          <img src={product.image} alt={product.title} />
+          <img
+            src={singleProduct.image}
+            alt={singleProduct.title}
+          />
         </div>
 
         {/* Right Side - Details */}
         <div className="product-info">
-          <h1>{product.title}</h1>
-          <p className="product-category">{product.category}</p>
+          <h1>{singleProduct.title}</h1>
+          <p className="product-category">
+            {singleProduct.category}
+          </p>
 
           <p className="product-description">
-            {product.description}
+            {singleProduct.description}
           </p>
 
           <h2 className="product-price">
-            ₹{price || product.price}
+            ₹{price || singleProduct.price}
           </h2>
 
           <div className="button-group">
-            <button className="btn add-cart" onClick={handleAddToCart}>Add to Cart</button>
-            <button className="btn buy-now">Buy Now</button>
+            <button
+              className="btn add-cart"
+              onClick={handleAddToCart}
+            >
+              Add to Cart
+            </button>
+
+            <button className="btn buy-now">
+              Buy Now
+            </button>
           </div>
 
           {title && (
@@ -65,5 +87,4 @@ const ProductDetails =()=>{
   );
 };
 
-
-export default ProductDetails 
+export default ProductDetails;

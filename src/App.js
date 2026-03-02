@@ -9,6 +9,7 @@ import ProductDetails from './components/ProductDetailss/ProductDetails'
 import Cart from './components/cart/Cart';
 import About from './components/About/About';
 import Contact from './components/Contact/Contact';
+import Login from './components/login/Login';
 
 
 function App() {
@@ -18,13 +19,12 @@ function App() {
       <Header />
       <Routes>
         <Route path='/' element={<Home />}/>
+        <Route path='/login' element={<Login/>}/>
         <Route path='/about' element={<About/>} />
         <Route path='/contact' element={<Contact/>}></Route>
         <Route path="/products" element={<ProductCardlist />} />
         <Route path='/cart' element={<Cart/>}></Route>
         <Route path='/products/:id' element={<ProductDetails />}></Route>
-
-
       </Routes>
       <Footer />
 
